@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM SHANTI OM - Cloud Digital Stamp Card</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .card-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            text-align: center;
+            padding: 24px 22px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .cloud-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .cloud-status.offline {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+        }
+        .offline .status-dot {
+            background: #ff9800;
+        }
+        .btn-customers-top {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            color: #333;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: #fff3e0;
+            color: #e65100;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 28px;
+            color: #d84315;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus {
+            border-color: #ff7043;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            margin-top: 8px;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff5722, #ff9800);
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 87, 34, 0.3);
+        }
+        .btn-owner {
+            background: #2e7d32;
+            color: white;
+            box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+        }
+        .btn-reset {
+            background: #1565c0;
+            color: white;
+            margin-top: 12px;
+        }
+        .btn-logout {
+            background: transparent;
+            color: #777;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 14px;
+            text-decoration: underline;
+            padding: 6px;
+        }
+        .customer-info {
+            background: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+        .customer-name {
+            font-weight: 700;
+            color: #222;
+            font-size: 16px;
+        }
+        .customer-phone {
+            font-size: 13px;
+            color: #666;
+        }
+        .stamp-count-pill {
+            background: #ffede7;
+            color: #d84315;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        .stamps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .stamp-slot {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            border: 2px dashed #ccc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fdfdfd;
+            transition: all 0.3s ease;
+        }
+        .stamp-slot.stamped {
+            border: 2px solid #ff5722;
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            transform: scale(1.03);
+        }
+        .stamp-slot.reward-slot {
+            grid-column: span 2;
+            aspect-ratio: auto;
+            padding: 12px;
+            border-color: #ff9800;
+            background: #fff8e1;
+        }
+        .stamp-slot.reward-slot.stamped {
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            border-color: #2e7d32;
+            color: white;
+        }
+        .stamp-icon {
+            font-size: 26px;
+            line-height: 1;
+        }
+        .stamp-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 4px;
+            color: #666;
+        }
+        .stamped .stamp-label {
+            color: #d84315;
+        }
+        .reward-slot.stamped .stamp-label {
+            color: #fff;
+        }
+        .reward-banner {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 2px solid #4caf50;
+            color: #1b5e20;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            animation: pop 0.4s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.9); }
+            70% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal-box {
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-box h3 {
+            margin-bottom: 8px;
+            color: #222;
+        }
+        .modal-box p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+        .pin-input {
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 8px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .error-msg {
+            color: #d32f2f;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: none;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-cancel {
+            background: #eee;
+            color: #333;
+        }
+        /* Customer List Table */
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            flex: 1;
+            background: #fff3e0;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #e65100;
+            font-weight: 700;
+        }
+        .stat-card span {
+            display: block;
+            font-size: 20px;
+            color: #d84315;
+        }
+        .cust-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .cust-list-item:hover {
+            background: #fff8e1;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <div class="top-bar">
+        <div class="cloud-status offline" id="cloudStatus">
+            <span class="status-dot"></span>
+            <span id="cloudStatusText">Local Mode</span>
+        </div>
+        <button class="btn-customers-top" onclick="openPinModal('list')">📋 All Customers</button>
+    </div>
+
+    <div class="brand-badge">Loyalty Stamp Card</div>
+    <h1>🍔 OM SHANTI OM</h1>
+    <p class="subtitle">7 Stamps pure karein aur payein <strong>1 Burger FREE!</strong></p>
+
+    <!-- Login Section -->
+    <div id="loginSection">
+        <div class="form-group">
+            <label for="custName">Aapka Naam (Full Name)</label>
+            <input type="text" id="custName" placeholder="Jaise: Rahul Kumar" required>
+        </div>
+        <div class="form-group">
+            <label for="custPhone">Mobile Number (10 Digits)</label>
+            <input type="tel" id="custPhone" maxlength="10" placeholder="Jaise: 9876543210" required>
+        </div>
+        <div id="loginError" class="error-msg">Kripya sahi naam aur 10-digit mobile number dalein.</div>
+        <button class="btn btn-primary" onclick="loginCustomer()">Apna Stamp Card Kholein</button>
+    </div>
+
+    <!-- Card Section -->
+    <div id="cardSection" class="hidden">
+        <div class="customer-info">
+            <div>
+                <div class="customer-name" id="displayCustName">-</div>
+                <div class="customer-phone" id="displayCustPhone">-</div>
+            </div>
+            <div class="stamp-count-pill" id="stampCountText">0 / 7 Stamps</div>
+        </div>
+
+        <div id="rewardBanner" class="reward-banner hidden">
+            <h2>🎉 Badhai Ho! 🎉</h2>
+            <p>Aapke 7 stamps pure ho gaye hain! Aapka <strong>1 Burger FREE</strong> hai!</p>
+        </div>
+
+        <div class="stamps-grid" id="stampsGrid"></div>
+
+        <button id="addStampBtn" class="btn btn-owner" onclick="openPinModal('add')">
+            + 1 Stamp Lagayein (Owner Only)
+        </button>
+
+        <button id="redeemBtn" class="btn btn-reset hidden" onclick="openPinModal('reset')">
+            🍔 Free Burger Redeem & Card Reset (Owner)
+        </button>
+
+        <button class="btn btn-logout" onclick="logoutCustomer()">Doosre Number se Login Karein</button>
+    </div>
+</div>
+
+<!-- Owner PIN Modal -->
+<div class="modal-overlay" id="pinModal">
+    <div class="modal-box">
+        <h3 id="modalTitle">Owner Password Dalein</h3>
+        <p id="modalDesc">Stamp verify karne ke liye 4-digit secret password dalein</p>
+        <input type="password" id="ownerPinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••">
+        <div id="pinError" class="error-msg">❌ Galat Password! Sirf Owner hi access kar sakte hain.</div>
+        <div class="modal-actions">
+            <button class="btn btn-cancel" onclick="closePinModal()">Cancel</button>
+            <button class="btn btn-owner" onclick="verifyPin()">Verify</button>
+        </div>
+    </div>
+</div>
+
+<!-- Owner Customer List Modal -->
+<div class="modal-overlay" id="customersModal">
+    <div class="modal-box">
+        <h3>📋 Saved Customers</h3>
+        <p>Kisi bhi customer par click karke unka card kholein</p>
+        <div class="stats-row">
+            <div class="stat-card">Total Customers<span id="totalCustCount">0</span></div>
+            <div class="stat-card">Free Burgers Given<span id="totalBurgersCount">0</span></div>
+        </div>
+        <div id="customersListContainer" style="margin-bottom: 14px;"></div>
+        <button class="btn btn-cancel" onclick="closeCustomersModal()">Close</button>
+    </div>
+</div>
+
+<!-- Firebase SDK (Cloud Sync ke liye) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+    const OWNER_PIN = "1617";
+    const MAX_STAMPS = 7;
+
+    // ============================================================
+    // CLOUD SETUP: Apne Firebase Project ki config yahan paste karein
+    // (Firebase Console -> Project Settings -> Web App -> firebaseConfig)
+    // ============================================================
+    const firebaseConfig = {
+        apiKey: "",
+        authDomain: "",
+        databaseURL: "", // e.g. "https://your-project-default-rtdb.firebaseio.com"
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+    };
+
+    let db = null;
+    let customersCache = JSON.parse(localStorage.getItem("oso_customers") || "{}");
+    let currentPhone = null;
+    let pendingAction = null;
+
+    // Initialize Firebase agar databaseURL diya gaya hai
+    if (firebaseConfig.databaseURL && firebaseConfig.databaseURL.trim() !== "") {
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+
+            // Connection status check
+            db.ref(".info/connected").on("value", (snap) => {
+                const statusEl = document.getElementById("cloudStatus");
+                const textEl = document.getElementById("cloudStatusText");
+                if (snap.val() === true) {
+                    statusEl.classList.remove("offline");
+                    textEl.textContent = "Cloud Synced";
+                } else {
+                    statusEl.classList.add("offline");
+                    textEl.textContent = "Reconnecting...";
+                }
+            });
+
+            // Real-time cloud listener: har device par automatic update hoga
+            db.ref("oso_customers").on("value", (snapshot) => {
+                customersCache = snapshot.val() || {};
+                localStorage.setItem("oso_customers", JSON.stringify(customersCache));
+                if (currentPhone && customersCache[currentPhone]) {
+                    renderCard();
+                }
+            });
+        } catch (err) {
+            console.error("Firebase init error:", err);
+        }
+    }
+
+    function saveCustomerRecord(phone, record) {
+        customersCache[phone] = record;
+        localStorage.setItem("oso_customers", JSON.stringify(customersCache));
+        if (db) {
+            db.ref("oso_customers/" + phone).set(record);
+        }
+    }
+
+    function loginCustomer() {
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.replace(/\D/g, "");
+        const errorEl = document.getElementById("loginError");
+
+        if (!name || phone.length !== 10) {
+            errorEl.style.display = "block";
+            return;
+        }
+        errorEl.style.display = "none";
+
+        let user = customersCache[phone];
+        if (!user) {
+            user = { name: name, phone: phone, stamps: 0, freeBurgersClaimed: 0 };
+        } else {
+            user.name = name;
+        }
+        saveCustomerRecord(phone, user);
+
+        currentPhone = phone;
+        localStorage.setItem("oso_active_phone", phone);
+        renderCard();
+    }
+
+    function logoutCustomer() {
+        currentPhone = null;
+        localStorage.removeItem("oso_active_phone");
+        document.getElementById("cardSection").classList.add("hidden");
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("custName").value = "";
+        document.getElementById("custPhone").value = "";
+    }
+
+    function renderCard() {
+        const user = customersCache[currentPhone];
+        if (!user) return;
+
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("cardSection").classList.remove("hidden");
+
+        document.getElementById("displayCustName").textContent = user.name;
+        document.getElementById("displayCustPhone").textContent = "+91 " + user.phone;
+        document.getElementById("stampCountText").textContent = `${user.stamps} / ${MAX_STAMPS} Stamps`;
+
+        const grid = document.getElementById("stampsGrid");
+        grid.innerHTML = "";
+
+        for (let i = 1; i <= MAX_STAMPS; i++) {
+            const isStamped = i <= user.stamps;
+            const slot = document.createElement("div");
+            slot.className = "stamp-slot" + (isStamped ? " stamped" : "") + (i === MAX_STAMPS ? " reward-slot" : "");
+
+            if (i === MAX_STAMPS) {
+                slot.innerHTML = `
+                    <div class="stamp-icon">${isStamped ? "🍔✅" : "🍔🎁"}</div>
+                    <div class="stamp-label">${isStamped ? "7th Stamp Complete - FREE BURGER!" : "7th Stamp = 1 FREE BURGER"}</div>
+                `;
+            } else {
+                slot.innerHTML = `
+                    <div class="stamp-icon">${isStamped ? "✅" : "⭕"}</div>
+                    <div class="stamp-label">Stamp ${i}</div>
+                `;
+            }
+            grid.appendChild(slot);
+        }
+
+        const rewardBanner = document.getElementById("rewardBanner");
+        const addBtn = document.getElementById("addStampBtn");
+        const redeemBtn = document.getElementById("redeemBtn");
+
+        if (user.stamps >= MAX_STAMPS) {
+            rewardBanner.classList.remove("hidden");
+            addBtn.classList.add("hidden");
+            redeemBtn.classList.remove("hidden");
+        } else {
+            rewardBanner.classList.add("hidden");
+            addBtn.classList.remove("hidden");
+            redeemBtn.classList.add("hidden");
+        }
+    }
+
+    function openPinModal(action) {
+        pendingAction = action;
+        const modal = document.getElementById("pinModal");
+        const title = document.getElementById("modalTitle");
+        const desc = document.getElementById("modalDesc");
+        const input = document.getElementById("ownerPinInput");
+        const err = document.getElementById("pinError");
+
+        if (action === "add") {
+            title.textContent = "Owner Password Dalein";
+            desc.textContent = "1 Stamp complete karne ke liye owner password dalein";
+        } else if (action === "reset") {
+            title.textContent = "Free Burger Redeem Karein";
+            desc.textContent = "Burger dene ke baad card reset karne ke liye owner password dalein";
+        } else if (action === "list") {
+            title.textContent = "Customer List Dekhein";
+            desc.textContent = "Sabhi saved customers ka data dekhne ke liye owner PIN dalein";
+        }
+
+        input.value = "";
+        err.style.display = "none";
+        modal.style.display = "flex";
+        setTimeout(() => input.focus(), 100);
+    }
+
+    function closePinModal() {
+        document.getElementById("pinModal").style.display = "none";
+        pendingAction = null;
+    }
+
+    function verifyPin() {
+        const enteredPin = document.getElementById("ownerPinInput").value.trim();
+        const err = document.getElementById("pinError");
+
+        if (enteredPin !== OWNER_PIN) {
+            err.style.display = "block";
+            return;
+        }
+
+        const action = pendingAction;
+        closePinModal();
+
+        if (action === "list") {
+            openCustomersModal();
+            return;
+        }
+
+        const user = customersCache[currentPhone];
+        if (!user) return;
+
+        if (action === "add" && user.stamps < MAX_STAMPS) {
+            user.stamps += 1;
+        } else if (action === "reset") {
+            user.freeBurgersClaimed = (user.freeBurgersClaimed || 0) + 1;
+            user.stamps = 0;
+        }
+
+        saveCustomerRecord(currentPhone, user);
+        renderCard();
+    }
+
+    function openCustomersModal() {
+        const listEl = document.getElementById("customersListContainer");
+        const keys = Object.keys(customersCache);
+        let totalBurgers = 0;
+
+        listEl.innerHTML = "";
+        if (keys.length === 0) {
+            listEl.innerHTML = "<p style='color:#888;'>Abhi koi customer saved nahi hai.</p>";
+        } else {
+            keys.forEach((phone) => {
+                const c = customersCache[phone];
+                totalBurgers += (c.freeBurgersClaimed || 0);
+                const item = document.createElement("div");
+                item.className = "cust-list-item";
+                item.innerHTML = `
+                    <div>
+                        <strong>${c.name}</strong><br>
+                        <small style="color:#666;">+91 ${c.phone} • 🍔 Free: ${c.freeBurgersClaimed || 0}</small>
+                    </div>
+                    <div class="stamp-count-pill">${c.stamps}/${MAX_STAMPS}</div>
+                `;
+                item.onclick = () => {
+                    currentPhone = phone;
+                    localStorage.setItem("oso_active_phone", phone);
+                    closeCustomersModal();
+                    renderCard();
+                };
+                listEl.appendChild(item);
+            });
+        }
+
+        document.getElementById("totalCustCount").textContent = keys.length;
+        document.getElementById("totalBurgersCount").textContent = totalBurgers;
+        document.getElementById("customersModal").style.display = "flex";
+    }
+
+    function closeCustomersModal() {
+        document.getElementById("customersModal").style.display = "none";
+    }
+
+    document.getElementById("ownerPinInput").addEventListener("keyup", function(e) {
+        if (e.key === "Enter") verifyPin();
+    });
+
+    // Auto-login if session exists
+    window.addEventListener("DOMContentLoaded", () => {
+        const savedPhone = localStorage.getItem("oso_active_phone");
+        if (savedPhone && customersCache[savedPhone]) {
+            currentPhone = savedPhone;
+            renderCard();
+        }
+    });
+</script>
+
+</body>
+</html>
